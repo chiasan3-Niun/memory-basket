@@ -125,10 +125,13 @@
           <option value="zhuo">卓群布農語</option>
           <option value="jun">郡群布農語</option>
         </optgroup>
-        <optgroup label="泰雅語（準備中）">
-          <option disabled>賽考利克泰雅語</option><option disabled>澤敖利泰雅語</option>
-          <option disabled>汶水泰雅語</option><option disabled>萬大泰雅語</option>
-          <option disabled>四季泰雅語</option><option disabled>宜蘭澤敖利泰雅語</option>
+        <optgroup label="泰雅語">
+          <option value="squliq">賽考利克泰雅語</option>
+          <option value="culi">澤敖利泰雅語</option>
+          <option value="wenshui">汶水泰雅語</option>
+          <option value="wanda">萬大泰雅語</option>
+          <option value="siji">四季泰雅語</option>
+          <option value="yilan-culi">宜蘭澤敖利泰雅語</option>
         </optgroup>
         <optgroup label="賽德克語・太魯閣語（準備中）">
           <option disabled>德固達雅賽德克語</option><option disabled>都達賽德克語</option>
@@ -169,7 +172,13 @@ const VARIETIES = {
   dan:{name:'丹群布農語', lsKey:'memoryBasketDanAlphabet.v1'},
   ka:{name:'卡群布農語', lsKey:'memoryBasketKaAlphabet.v1'},
   zhuo:{name:'卓群布農語', lsKey:'memoryBasketZhuoAlphabet.v1'},
-  jun:{name:'郡群布農語', lsKey:'memoryBasketJunAlphabet.v1'}
+  jun:{name:'郡群布農語', lsKey:'memoryBasketJunAlphabet.v1'},
+  squliq:{name:'賽考利克泰雅語', lsKey:'memoryBasketSquliqAlphabet.v1'},
+  culi:{name:'澤敖利泰雅語', lsKey:'memoryBasketCuliAlphabet.v1'},
+  wenshui:{name:'汶水泰雅語', lsKey:'memoryBasketWenshuiAlphabet.v1'},
+  wanda:{name:'萬大泰雅語', lsKey:'memoryBasketWandaAlphabet.v1'},
+  siji:{name:'四季泰雅語', lsKey:'memoryBasketSijiAlphabet.v1'},
+  'yilan-culi':{name:'宜蘭澤敖利泰雅語', lsKey:'memoryBasketYilanCuliAlphabet.v1'}
 };
 let LESSONS = [], WORDS = [], variety = 'luan';
 const STAGE_NAMES = ["先認識","遮起來想","混在一起回收","延遲挑戰"];
