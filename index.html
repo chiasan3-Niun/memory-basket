@@ -145,13 +145,16 @@
           <option value="central-paiwan">中排灣語</option>
           <option value="south-paiwan">南排灣語</option>
         </optgroup>
-        <optgroup label="阿美語（準備中）">
-          <option disabled>南勢阿美語</option><option disabled>秀姑巒阿美語</option>
-          <option disabled>海岸阿美語</option><option disabled>馬蘭阿美語</option>
-          <option disabled>恆春阿美語</option>
+        <optgroup label="阿美語">
+          <option value="nanshi-amis">南勢阿美語</option>
+          <option value="siuguluan-amis">秀姑巒阿美語</option>
+          <option value="coastal-amis">海岸阿美語</option>
+          <option value="malan-amis">馬蘭阿美語</option>
+          <option value="hengchun-amis">恆春阿美語</option>
         </optgroup>
-        <optgroup label="賽夏語・邵語（準備中）">
-          <option disabled>賽夏語</option><option disabled>邵語</option>
+        <optgroup label="賽夏語・邵語">
+          <option value="saisiyat">賽夏語</option>
+          <option value="thao">邵語</option>
         </optgroup>
       </select>
     </div>
@@ -190,7 +193,14 @@ const VARIETIES = {
   'east-paiwan':{name:'東排灣語', lsKey:'memoryBasketEastPaiwanAlphabet.v1'},
   'north-paiwan':{name:'北排灣語', lsKey:'memoryBasketNorthPaiwanAlphabet.v1'},
   'central-paiwan':{name:'中排灣語', lsKey:'memoryBasketCentralPaiwanAlphabet.v1'},
-  'south-paiwan':{name:'南排灣語', lsKey:'memoryBasketSouthPaiwanAlphabet.v1'}
+  'south-paiwan':{name:'南排灣語', lsKey:'memoryBasketSouthPaiwanAlphabet.v1'},
+  'nanshi-amis':{name:'南勢阿美語', lsKey:'memoryBasketNanshiAmisAlphabet.v1'},
+  'siuguluan-amis':{name:'秀姑巒阿美語', lsKey:'memoryBasketSiuguluanAmisAlphabet.v1'},
+  'coastal-amis':{name:'海岸阿美語', lsKey:'memoryBasketCoastalAmisAlphabet.v1'},
+  'malan-amis':{name:'馬蘭阿美語', lsKey:'memoryBasketMalanAmisAlphabet.v1'},
+  'hengchun-amis':{name:'恆春阿美語', lsKey:'memoryBasketHengchunAmisAlphabet.v1'},
+  saisiyat:{name:'賽夏語', lsKey:'memoryBasketSaisiyatAlphabet.v1'},
+  thao:{name:'邵語', lsKey:'memoryBasketThaoAlphabet.v1'}
 };
 let LESSONS = [], WORDS = [], variety = 'luan';
 const STAGE_NAMES = ["先認識","遮起來想","混在一起回收","延遲挑戰"];
