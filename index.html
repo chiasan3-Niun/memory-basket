@@ -133,9 +133,11 @@
           <option value="siji">四季泰雅語</option>
           <option value="yilan-culi">宜蘭澤敖利泰雅語</option>
         </optgroup>
-        <optgroup label="賽德克語・太魯閣語（準備中）">
-          <option disabled>德固達雅賽德克語</option><option disabled>都達賽德克語</option>
-          <option disabled>德鹿谷賽德克語</option><option disabled>太魯閣語</option>
+        <optgroup label="賽德克語・太魯閣語">
+          <option value="tgdaya">德固達雅賽德克語</option>
+          <option value="toda">都達賽德克語</option>
+          <option value="truku-seediq">德鹿谷賽德克語</option>
+          <option value="truku">太魯閣語</option>
         </optgroup>
         <optgroup label="排灣語（準備中）">
           <option disabled>東排灣語</option><option disabled>北排灣語</option>
@@ -178,7 +180,11 @@ const VARIETIES = {
   wenshui:{name:'汶水泰雅語', lsKey:'memoryBasketWenshuiAlphabet.v1'},
   wanda:{name:'萬大泰雅語', lsKey:'memoryBasketWandaAlphabet.v1'},
   siji:{name:'四季泰雅語', lsKey:'memoryBasketSijiAlphabet.v1'},
-  'yilan-culi':{name:'宜蘭澤敖利泰雅語', lsKey:'memoryBasketYilanCuliAlphabet.v1'}
+  'yilan-culi':{name:'宜蘭澤敖利泰雅語', lsKey:'memoryBasketYilanCuliAlphabet.v1'},
+  tgdaya:{name:'德固達雅賽德克語', lsKey:'memoryBasketTgdayaAlphabet.v1'},
+  toda:{name:'都達賽德克語', lsKey:'memoryBasketTodaAlphabet.v1'},
+  'truku-seediq':{name:'德鹿谷賽德克語', lsKey:'memoryBasketTrukuSeediqAlphabet.v1'},
+  truku:{name:'太魯閣語', lsKey:'memoryBasketTrukuAlphabet.v1'}
 };
 let LESSONS = [], WORDS = [], variety = 'luan';
 const STAGE_NAMES = ["先認識","遮起來想","混在一起回收","延遲挑戰"];
