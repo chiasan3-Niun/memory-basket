@@ -139,9 +139,11 @@
           <option value="truku-seediq">德鹿谷賽德克語</option>
           <option value="truku">太魯閣語</option>
         </optgroup>
-        <optgroup label="排灣語（準備中）">
-          <option disabled>東排灣語</option><option disabled>北排灣語</option>
-          <option disabled>中排灣語</option><option disabled>南排灣語</option>
+        <optgroup label="排灣語">
+          <option value="east-paiwan">東排灣語</option>
+          <option value="north-paiwan">北排灣語</option>
+          <option value="central-paiwan">中排灣語</option>
+          <option value="south-paiwan">南排灣語</option>
         </optgroup>
         <optgroup label="阿美語（準備中）">
           <option disabled>南勢阿美語</option><option disabled>秀姑巒阿美語</option>
@@ -184,7 +186,11 @@ const VARIETIES = {
   tgdaya:{name:'德固達雅賽德克語', lsKey:'memoryBasketTgdayaAlphabet.v1'},
   toda:{name:'都達賽德克語', lsKey:'memoryBasketTodaAlphabet.v1'},
   'truku-seediq':{name:'德鹿谷賽德克語', lsKey:'memoryBasketTrukuSeediqAlphabet.v1'},
-  truku:{name:'太魯閣語', lsKey:'memoryBasketTrukuAlphabet.v1'}
+  truku:{name:'太魯閣語', lsKey:'memoryBasketTrukuAlphabet.v1'},
+  'east-paiwan':{name:'東排灣語', lsKey:'memoryBasketEastPaiwanAlphabet.v1'},
+  'north-paiwan':{name:'北排灣語', lsKey:'memoryBasketNorthPaiwanAlphabet.v1'},
+  'central-paiwan':{name:'中排灣語', lsKey:'memoryBasketCentralPaiwanAlphabet.v1'},
+  'south-paiwan':{name:'南排灣語', lsKey:'memoryBasketSouthPaiwanAlphabet.v1'}
 };
 let LESSONS = [], WORDS = [], variety = 'luan';
 const STAGE_NAMES = ["先認識","遮起來想","混在一起回收","延遲挑戰"];
