@@ -171,7 +171,7 @@
   <div class="stages" id="stages"></div>
   <main id="app"></main>
   <footer>內容與圖片來源-原住民族語E樂園由財團法人原住民族語言研究發展基金會 製作，以創用CC 姓名標示-非商業性-相同方式分享 4.0國際授權條款釋出。（<a href="https://klokah.iformosa.com.tw/alphabet/download">https://klokah.iformosa.com.tw/alphabet/download</a>）<br>
-  發音來源：原住民族語言研究發展基金會族語語音合成系統（<span id="voiceName">巒群布農語</span>）｜設計者 Niun Istasipal</footer>
+  發音來源：原住民族語言研究發展基金會族語語音合成系統（<span id="voiceName">巒群布農語</span>）<span id="lakdaCredit" style="display:none">；lakda 碎石子發音為原住民族語E樂園字母篇真人錄音（CC BY-NC-SA 4.0）</span>｜設計者 Niun Istasipal</footer>
 </div>
 <script>
 const VARIETIES = {
@@ -212,6 +212,7 @@ function setVarietyData(slug){
   LESSONS.forEach((L,li)=>L.words.forEach(w=>WORDS.push({...w,letter:L.letter,lesson:li})));
   document.getElementById('subTitle').textContent = VARIETIES[slug].name + ' · 字母篇';
   document.getElementById('voiceName').textContent = VARIETIES[slug].name;
+  document.getElementById('lakdaCredit').style.display = slug === 'jun' ? '' : 'none';
   document.title = '記憶籃：單字回家｜' + VARIETIES[slug].name + '字母篇';
   document.getElementById('varietySel').value = slug;
   progress = loadProgress();
