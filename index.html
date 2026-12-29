@@ -232,6 +232,109 @@
     .chip img{width:28px;height:28px}
     footer{margin-top:8px;font-size:10.5px;line-height:1.45}
   }
+  /* ==== truly full-window (Yu reference: scene edge-to-edge, HUD at edges) ==== */
+  html,body{width:100%;height:100%}
+  body{min-height:100dvh}
+  .wrap{max-width:none;width:100vw;min-height:100dvh;margin:0;
+    padding:8px clamp(10px,1.6vw,28px) 8px;display:flex;flex-direction:column}
+  header{width:100%;justify-content:space-between;text-align:left}
+  header h1{margin-right:auto}
+  .topbar,.basket,.card,footer{max-width:none;width:100%}
+  #app{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
+  .card{flex:1;margin:8px 0 0}
+  footer{margin-top:6px}
+  /* learning: lock to one viewport, no scroll */
+  body:has(#basket:not([hidden])){height:100dvh;overflow:hidden}
+  body:has(#basket:not([hidden])) .wrap{height:100dvh}
+  body:has(#basket:not([hidden])) footer{font-size:10.5px;line-height:1.35;margin-top:4px}
+  .basket{justify-content:space-between}
+  .slots{justify-content:flex-end}
+  /* home: letter grid fills the window */
+  .card:has(>.lesson-grid){display:flex;flex-direction:column}
+  .lesson-grid{flex:1;width:100%;grid-auto-rows:1fr;align-content:stretch}
+  .lesson-card{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  @media(min-width:761px){
+    header h1{font-size:clamp(26px,2.6vw,40px)}
+    .card:has(>.pic){grid-template-columns:minmax(320px,46vw) 1fr;column-gap:clamp(24px,4vw,72px);
+      padding:clamp(14px,2.4dvh,28px) clamp(24px,3.5vw,64px)}
+    .card>.pic{width:min(44vw,64dvh);max-height:64dvh}
+    .prompt{font-size:clamp(19px,1.7vw,27px)}
+    .zh{font-size:clamp(30px,3vw,46px)}
+    .word{font-size:clamp(44px,4.6vw,76px)}
+    .sylchip{font-size:clamp(24px,2.2vw,34px);min-height:56px;padding:10px 26px}
+    .btns button{font-size:clamp(17px,1.5vw,22px);min-height:56px;padding:12px 30px}
+    .btns .speaker{width:68px;height:68px}
+    .hintline{font-size:20px}
+    .lesson-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+    .lesson-card .letter{font-size:clamp(40px,3.6vw,60px)}
+    .lesson-card .thumbs img{width:clamp(30px,2.6vw,44px);height:clamp(30px,2.6vw,44px)}
+    .lesson-card .prog{font-size:15px}
+    .choices{max-width:none;width:100%;flex:1;align-content:center}
+    .card:has(>.choices){display:flex;flex-direction:column}
+    .choice img{height:min(52dvh,34vw)}
+    .result-group{max-width:none}
+    .card:has(>.result-group){overflow:auto}
+    .stars{font-size:34px}
+  }
+  @media(min-width:761px) and (max-height:800px){
+    .card>.pic{width:min(42vw,58dvh);max-height:58dvh}
+    .word{font-size:clamp(38px,4vw,56px)}
+    .zh{font-size:clamp(26px,2.6vw,36px)}
+    .sylchip{min-height:48px;font-size:24px}
+    .btns button{min-height:48px;font-size:17px;padding:9px 22px}
+    .btns .speaker{width:56px;height:56px}
+    .choice img{height:min(46dvh,32vw)}
+  }
+  @media(max-width:760px){
+    .wrap{padding:6px 8px 6px}
+    header{justify-content:center;text-align:center}
+    header h1{margin-right:0}
+    .card:has(>.pic){padding:10px 12px 12px;align-content:center}
+    .pic{width:min(78vw,36dvh);max-height:36dvh}
+    .zh{font-size:26px}
+    .word{font-size:40px}
+    .btns button{min-height:48px}
+    .lesson-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto}
+    .choices{max-width:none;width:100%}
+    .choice img{height:20dvh}
+    .card:has(>.choices){display:flex;flex-direction:column;justify-content:center}
+  }
+  /* fit tuning */
+  .card{min-height:0}
+  .lesson-grid{grid-template-rows:repeat(auto-fill,minmax(0,1fr))}
+  .lesson-card{min-height:0;overflow:hidden;padding:8px 4px}
+  @media(min-width:761px){
+    .card>.pic{width:min(40vw,56dvh);max-height:56dvh}
+    .lesson-grid{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+    .lesson-card .letter{font-size:clamp(34px,3vw,50px)}
+    .lesson-card .thumbs img{width:clamp(26px,2.2vw,38px);height:clamp(26px,2.2vw,38px)}
+    .choice img{height:min(44dvh,30vw)}
+  }
+  @media(min-width:761px) and (max-height:800px){
+    .card>.pic{width:min(38vw,52dvh);max-height:52dvh}
+    .choice img{height:min(40dvh,28vw)}
+  }
+  @media(max-width:760px){
+    .pic{width:min(72vw,29dvh);max-height:29dvh}
+    .sylchip{min-height:44px;font-size:20px;padding:6px 16px}
+    .btns{gap:7px;margin-top:8px}
+    .btns button{min-height:46px;padding:8px 14px;font-size:15px}
+    .btns .speaker{width:48px;height:48px}
+    .prompt{font-size:15px}
+    .zh{font-size:23px;min-height:28px}
+    .word{font-size:36px}
+  }
+  .basket{padding:4px 16px}
+  .slot{width:52px}.slot img{width:44px;height:44px}
+  @media(min-width:761px) and (max-height:800px){
+    .card:has(>.lesson-grid) .prompt{font-size:17px;margin:0}
+    .card:has(>.lesson-grid) .progress{margin-top:2px}
+    .lesson-grid{margin-top:8px;gap:10px}
+    .lesson-card .letter{font-size:32px}
+    .lesson-card .thumbs{flex-wrap:nowrap;margin:3px 0 2px}
+    .lesson-card .thumbs img{width:22px;height:22px}
+    .lesson-card .prog{font-size:12px}
+  }
 </style>
 </head>
 <body>
