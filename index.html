@@ -390,8 +390,6 @@
   <header>
     <h1>記憶籃：單字回家</h1>
     <p class="sub" id="subTitle">巒群布農語 · 字母篇</p>
-    <div class="counter"><span>使用人次</span>
-      <img src="https://api.visitorbadge.io/api/visitors?path=memory-basket" alt="使用人次" onerror="this.parentNode.style.display='none'"></div>
     <div class="variety-row"><label for="varietySel">選語別</label>
       <select id="varietySel" onchange="selectVariety(this.value)">
         <optgroup label="布農語">
@@ -446,8 +444,7 @@
   </div>
   <div class="stages" id="stages"></div>
   <main id="app"></main>
-  <footer>內容與圖片來源-原住民族語E樂園由財團法人原住民族語言研究發展基金會 製作，以創用CC 姓名標示-非商業性-相同方式分享 4.0國際授權條款釋出。（<a href="https://klokah.iformosa.com.tw/alphabet/download">https://klokah.iformosa.com.tw/alphabet/download</a>）<br>
-  發音來源：原住民族語言研究發展基金會族語語音合成系統（<span id="voiceName">巒群布農語</span>）<span id="lakdaCredit" style="display:none">；lakda 碎石子發音為原住民族語E樂園字母篇真人錄音（CC BY-NC-SA 4.0）</span>｜設計者 Niun Istasipal</footer>
+  <footer>內容與圖片來源：<a href="https://klokah.iformosa.com.tw/alphabet/download">原住民族語E樂園</a>（原語會）CC BY-NC-SA 4.0｜發音：原語會語音合成（<span id="voiceName">巒群布農語</span>）<span id="lakdaCredit" style="display:none">；lakda 為字母篇真人錄音</span>｜設計者 Niun Istasipal</footer>
 </div>
 <script>
 const VARIETIES = {
@@ -595,7 +592,7 @@ function homeScreen(){
   const totalHome = LESSONS.reduce((n,L)=>n+((progress.lessons[L.letter]||{}).home||[]).length,0);
   app.innerHTML = `
     <div class="card">
-      <p class="prompt">選一個字母，認識幾個單字。<br>把提示慢慢拿掉，不用提示也說得出來，<br>單字就能回到記憶籃！</p>
+      <p class="prompt">選一個字母開始！</p>
       <div class="progress">已經回家的單字：${totalHome} / ${WORDS.length}</div>
       <div class="lesson-grid">${LESSONS.map((L,li)=>{
         const p = progress.lessons[L.letter]||{home:[],completed:false};
@@ -655,7 +652,7 @@ function next2(){
   if(!queue.length){ stage=2; queue=shuffle(active); stage3Seen={}; return next3(); }
   cur=queue[0]; hint=0; revealed=false; gaveUp=false; const w=WORDS[cur];
   app.innerHTML=`<div class="card">
-    <p class="prompt">這張圖用族語怎麼說？<br>先自己說出來，再打開檢查</p>
+    <p class="prompt">這張圖用族語怎麼說？先自己說，再檢查</p>
     <img class="pic" src="${w.img}" alt="${w.zh}">
     <div class="zh">${w.zh}</div>
     <div class="word hidden-word" id="wordBox">？ ？ ？</div>
@@ -734,7 +731,7 @@ function next4(){
   if(!queue.length) return result();
   cur=queue[0]; hint=0; revealed=false; gaveUp=false; const w=WORDS[cur];
   app.innerHTML=`<div class="card">
-    <p class="prompt">最後挑戰：不用提示，說出它的名字，<br>它就能回到記憶籃！</p>
+    <p class="prompt">最後挑戰：說出它的名字！</p>
     <img class="pic" src="${w.img}" alt="">
     <div class="word hidden-word" id="wordBox">？ ？ ？</div>
     <div id="chipBox"></div>
@@ -764,7 +761,7 @@ function reveal4(){
   play(cur);
   document.getElementById('hintLine').textContent =
     gaveUp ? '先記住它，等一下再挑戰一次' :
-    hint===0 ? '不用提示就說出來了嗎？' : '用了提示才想起來嗎？等一下再挑戰一次不用提示';
+    hint===0 ? '不用提示就說出來了嗎？' : '等一下再挑戰一次不用提示';
   document.getElementById('btnBox').innerHTML = gaveUp
     ? `<button class="primary" onclick="finish4(false)">記住了，下一個 →</button>`
     : `<button class="good" onclick="finish4(true)">✓ 說對了</button>
@@ -798,9 +795,9 @@ function result(){
     <p class="prompt" style="font-size:24px"><b>${home.length} 個單字回到記憶籃了！</b></p>
     <div class="stars">${'★'.repeat(Math.min(30,totalStars))}</div>
     <div class="progress">這一課得到 ${totalStars} 顆星</div>
-    ${group('🏠 已經記住（不用提示就說得出來）',home)}
-    ${group('💡 提示後想起來（再練一次會更熟）',hinted)}
-    ${group('🌱 還不熟（下一局先練這些）',weak)}
+    ${group('🏠 已經記住',home)}
+    ${group('💡 提示後想起來',hinted)}
+    ${group('🌱 還不熟',weak)}
     <div class="btns">
       ${notHome.length?`<button class="primary" onclick="startGame(${lesson},[${notHome.join(',')}])">只練還沒回家的 ${notHome.length} 個</button>`:''}
       ${nextLi>=0?`<button class="${notHome.length?'':'primary'}" onclick="startLesson(${nextLi})">下一課：字母 ${LESSONS[nextLi].letter} →</button>`:''}
@@ -813,6 +810,6 @@ function result(){
   try{ const s = localStorage.getItem('memoryBasketVariety.v1'); if(s && VARIETIES[s]) slug = s; }catch(e){}
   selectVariety(slug);
 })();
-</script>
+</script><a href="https://chiasan3-niun.github.io/niun-games-home/" aria-label="回大廳" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:2147483647;background:rgba(255,255,255,.92);color:#5b4636;border:2px solid #d9c7a7;border-radius:999px;padding:6px 12px;font:700 13px/1.2 'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)">🏠 回大廳</a>
 </body>
 </html>
