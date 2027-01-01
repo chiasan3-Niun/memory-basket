@@ -357,7 +357,9 @@
   @media(max-width:760px){
     header{min-height:38px;gap:6px;justify-content:space-between;text-align:left}
     header h1{font-size:17px!important;margin-right:auto}
-    .sub,.counter{display:none}
+    .sub{display:none}
+    header{flex-wrap:wrap}
+    .counter{font-size:10px;white-space:nowrap}.counter img{height:14px}
     .variety-row select{min-height:36px;font-size:14px;max-width:52vw;padding:3px 8px}
     .basket{min-height:34px}.slot{width:32px}.slot img{width:30px;height:30px}
     .basket .blabel{font-size:11px}
@@ -390,6 +392,8 @@
   <header>
     <h1>記憶籃：單字回家</h1>
     <p class="sub" id="subTitle">巒群布農語 · 字母篇</p>
+    <div class="counter"><span>使用人次</span>
+      <img src="https://api.visitorbadge.io/api/visitors?path=memory-basket" alt="使用人次" onerror="this.parentNode.style.display='none'"></div>
     <div class="variety-row"><label for="varietySel">選語別</label>
       <select id="varietySel" onchange="selectVariety(this.value)">
         <optgroup label="布農語">
