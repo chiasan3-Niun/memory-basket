@@ -335,6 +335,33 @@
     .lesson-card .thumbs img{width:22px;height:22px}
     .lesson-card .prog{font-size:12px}
   }
+  /* ==== minimal header (Yu 2027-01-01: big empty bar useless) ==== */
+  .wrap{padding:4px clamp(8px,1.2vw,20px) 4px}
+  header{flex-wrap:nowrap;gap:10px;padding:0;min-height:40px}
+  header h1{font-size:20px!important;letter-spacing:.04em;white-space:nowrap}
+  .sub{font-size:13px;white-space:nowrap}
+  .counter{font-size:11px}.counter img{height:16px}
+  .variety-row select{min-height:38px;padding:4px 12px;font-size:15px}
+  .variety-row label{display:none}
+  .topbar{margin-top:2px;min-height:36px}
+  .topbar button.soft{min-height:34px;padding:4px 14px;font-size:14px}
+  .basket{background:transparent;border:none;box-shadow:none;border-radius:0;
+    margin:0;padding:0 2px;gap:8px;justify-content:flex-end;min-height:38px}
+  .basket .blabel{font-size:12px;letter-spacing:.15em}
+  .slots{flex:none;gap:4px;flex-wrap:nowrap}
+  .slot{width:36px}.slot img{width:34px;height:34px}
+  .slot .w{display:none}
+  .stages{margin:2px 0 0;gap:4px}
+  .stage{font-size:12px;padding:2px 10px}
+  .card{margin-top:4px}
+  @media(max-width:760px){
+    header{min-height:38px;gap:6px;justify-content:space-between;text-align:left}
+    header h1{font-size:17px!important;margin-right:auto}
+    .sub,.counter{display:none}
+    .variety-row select{min-height:36px;font-size:14px;max-width:52vw;padding:3px 8px}
+    .basket{min-height:34px}.slot{width:32px}.slot img{width:30px;height:30px}
+    .basket .blabel{font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -766,6 +793,5 @@ function result(){
   selectVariety(slug);
 })();
 </script>
-<a href="https://chiasan3-niun.github.io/niun-games-home/" aria-label="回大廳" style="position:fixed;left:10px;top:10px;z-index:2147483647;background:rgba(255,255,255,.92);color:#5b4636;border:2px solid #d9c7a7;border-radius:999px;padding:6px 12px;font:700 13px/1.2 'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18)">🏠 回大廳</a>
 </body>
 </html>
