@@ -362,6 +362,27 @@
     .basket{min-height:34px}.slot{width:32px}.slot img{width:30px;height:30px}
     .basket .blabel{font-size:11px}
   }
+  /* phone overlap fix (Niun 2027-01-02): never let card content spill over stages/footer */
+  @media(max-width:760px){
+    body:has(#basket:not([hidden])){height:auto;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+    body:has(#basket:not([hidden])) .wrap{height:auto;min-height:100dvh}
+    .stages{flex-wrap:nowrap;gap:3px;width:100%}
+    .stage{font-size:11px;padding:2px 7px;white-space:nowrap}
+    .card:has(>.pic){align-content:start;padding:10px 12px 12px}
+    .prompt{font-size:15px;line-height:1.4;margin:0 0 6px}
+    .pic{width:min(64vw,23dvh);max-height:23dvh}
+    .zh{font-size:22px;min-height:27px;margin-top:4px}
+    .word{font-size:33px}
+    .hintline{min-height:20px}
+    .btns{margin-top:7px}
+    .progress{margin-top:6px}
+    body:has(#basket:not([hidden])) footer{font-size:9.5px;line-height:1.35;margin-top:6px}
+  }
+  @media(max-width:760px) and (max-height:700px){
+    .pic{width:min(58vw,20dvh);max-height:20dvh}
+    .sylchip{min-height:40px;font-size:18px;padding:4px 14px}
+    .btns button{min-height:42px}
+  }
 </style>
 </head>
 <body>
